@@ -14,12 +14,12 @@ jobs:
 
     steps:
       - name: checkout this repo
-        uses: actions/checkout@v2
+        uses: actions/checkout@v3
         with:
           path: noisy
 
       - name: checkout logue-sdk
-        uses: actions/checkout@v2
+        uses: actions/checkout@v3
         with:
           repository: h2g2guy/logue-sdk
           path: logue-sdk
@@ -27,7 +27,7 @@ jobs:
           
       - name: cache tooling installation
         id: cache
-        uses: actions/cache@v2
+        uses: actions/cache@v3
         with:
           path: logue-sdk/tools/gcc/gcc-arm-none-eabi-9-2020-q2-update
           key: gcc-${{ runner.os }}-${{ hashFiles('logue-sdk/tools/gcc/get_gcc_linux.sh') }}
@@ -45,7 +45,7 @@ jobs:
           make
           
       - name: publish artifact
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v4
         with:
           name: noisy.prlgunit
           path: noisy/noisy.prlgunit
